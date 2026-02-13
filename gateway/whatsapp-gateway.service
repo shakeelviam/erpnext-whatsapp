@@ -1,0 +1,23 @@
+[Unit]
+Description=WhatsApp Gateway for ERPNext
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/erpnext-whatsapp/gateway
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/erpnext-whatsapp/gateway/.env
+
+# Logging
+StandardOutput=append:/opt/erpnext-whatsapp/gateway/logs/gateway-stdout.log
+StandardError=append:/opt/erpnext-whatsapp/gateway/logs/gateway-stderr.log
+
+# Security
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

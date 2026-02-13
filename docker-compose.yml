@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  whatsapp-gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: whatsapp-gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-3000}:3000"
+    volumes:
+      - whatsapp-sessions:/app/data/sessions
+      - whatsapp-logs:/app/logs
+    env_file:
+      - ./gateway/.env
+    environment:
+      - NODE_ENV=production
+    networks:
+      - whatsapp-net
+    # Uncomment below if using Redis
+    # depends_on:
+    #   - redis
+
+  # Optional: Redis for message queue persistence
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: whatsapp-redis
+  #   restart: unless-stopped
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - whatsapp-net
+
+volumes:
+  whatsapp-sessions:
+    driver: local
+  whatsapp-logs:
+    driver: local
+  # redis-data:
+  #   driver: local
+
+networks:
+  whatsapp-net:
+    driver: bridge

@@ -1,0 +1,230 @@
+{
+  "actions": [],
+  "creation": "2026-02-12 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "gateway_section",
+    "gateway_url",
+    "cb_gateway_1",
+    "gateway_api_key",
+    "dual_number_section",
+    "dual_number_mode",
+    "dual_number_description",
+    "notifications_section",
+    "enable_owner_notifications",
+    "enable_customer_notifications",
+    "cb_notifications_1",
+    "business_owner_number",
+    "business_info_section",
+    "business_name",
+    "cb_business_1",
+    "support_contact",
+    "delivery_estimate_days",
+    "cb_business_2",
+    "business_hours",
+    "fallback_section",
+    "enable_fallback_email",
+    "fallback_email_recipient",
+    "cb_fallback_1",
+    "max_retry_attempts",
+    "advanced_section",
+    "enable_two_way_communication",
+    "auto_cancel_enabled",
+    "dashboard_section",
+    "dashboard_html"
+  ],
+  "fields": [
+    {
+      "fieldname": "gateway_section",
+      "fieldtype": "Section Break",
+      "label": "Gateway Configuration"
+    },
+    {
+      "default": "http://localhost:3000",
+      "description": "URL of the WhatsApp Gateway service running on the server",
+      "fieldname": "gateway_url",
+      "fieldtype": "Data",
+      "label": "Gateway URL",
+      "reqd": 1
+    },
+    {
+      "fieldname": "cb_gateway_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "API key for authenticating with the WhatsApp Gateway (must match GATEWAY_API_KEY in gateway .env)",
+      "fieldname": "gateway_api_key",
+      "fieldtype": "Password",
+      "label": "Gateway API Key"
+    },
+    {
+      "fieldname": "dual_number_section",
+      "fieldtype": "Section Break",
+      "label": "Dual Number Mode"
+    },
+    {
+      "default": "1",
+      "description": "Use 2 separate WhatsApp numbers: one for sending (outbound) and one for receiving customer replies (inbound). This isolates risk — if the outbound number gets banned, the inbound still works and vice versa.",
+      "fieldname": "dual_number_mode",
+      "fieldtype": "Check",
+      "label": "Enable Dual Number Mode"
+    },
+    {
+      "fieldname": "dual_number_description",
+      "fieldtype": "HTML",
+      "options": "<div class='alert alert-info' style='margin-top:10px'><b>How it works:</b><br>• <b>Outbound number</b> — sends order confirmations and owner notifications<br>• <b>Inbound number</b> — receives customer replies (TRACK, HELP, CANCEL commands)<br>• Each number has its own QR code to scan in the <b>WhatsApp Dashboard</b> page<br>• If dual mode is off, one number handles everything</div>"
+    },
+    {
+      "fieldname": "notifications_section",
+      "fieldtype": "Section Break",
+      "label": "Notification Settings"
+    },
+    {
+      "default": "1",
+      "description": "Send WhatsApp notification to business owner when a new website order is created",
+      "fieldname": "enable_owner_notifications",
+      "fieldtype": "Check",
+      "label": "Enable Owner Notifications"
+    },
+    {
+      "default": "0",
+      "description": "Send WhatsApp order confirmation to customers (requires customer phone number)",
+      "fieldname": "enable_customer_notifications",
+      "fieldtype": "Check",
+      "label": "Enable Customer Notifications"
+    },
+    {
+      "fieldname": "cb_notifications_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "Business owner's personal WhatsApp number to RECEIVE notifications on (with country code, e.g., +971501234567)",
+      "fieldname": "business_owner_number",
+      "fieldtype": "Data",
+      "label": "Business Owner WhatsApp Number",
+      "reqd": 1
+    },
+    {
+      "fieldname": "business_info_section",
+      "fieldtype": "Section Break",
+      "label": "Business Information"
+    },
+    {
+      "description": "Business name shown in customer messages",
+      "fieldname": "business_name",
+      "fieldtype": "Data",
+      "label": "Business Name"
+    },
+    {
+      "fieldname": "cb_business_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "Support contact shown in customer messages (phone or email)",
+      "fieldname": "support_contact",
+      "fieldtype": "Data",
+      "label": "Support Contact"
+    },
+    {
+      "default": "3",
+      "description": "Default estimated delivery days shown in customer messages",
+      "fieldname": "delivery_estimate_days",
+      "fieldtype": "Int",
+      "label": "Delivery Estimate (Days)"
+    },
+    {
+      "fieldname": "cb_business_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "Business hours shown in HELP response (e.g., Sun-Thu 9AM-6PM)",
+      "fieldname": "business_hours",
+      "fieldtype": "Data",
+      "label": "Business Hours"
+    },
+    {
+      "fieldname": "fallback_section",
+      "fieldtype": "Section Break",
+      "label": "Fallback & Retry Settings"
+    },
+    {
+      "default": "0",
+      "description": "Send email notification if WhatsApp message fails",
+      "fieldname": "enable_fallback_email",
+      "fieldtype": "Check",
+      "label": "Enable Fallback Email"
+    },
+    {
+      "depends_on": "eval:doc.enable_fallback_email",
+      "description": "Email address to receive fallback notifications",
+      "fieldname": "fallback_email_recipient",
+      "fieldtype": "Data",
+      "label": "Fallback Email Recipient",
+      "options": "Email"
+    },
+    {
+      "fieldname": "cb_fallback_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "3",
+      "description": "Number of retry attempts for failed messages",
+      "fieldname": "max_retry_attempts",
+      "fieldtype": "Int",
+      "label": "Max Retry Attempts"
+    },
+    {
+      "fieldname": "advanced_section",
+      "fieldtype": "Section Break",
+      "label": "Advanced Settings"
+    },
+    {
+      "default": "1",
+      "description": "Enable two-way communication: forward customer replies and handle commands (TRACK, HELP, CANCEL)",
+      "fieldname": "enable_two_way_communication",
+      "fieldtype": "Check",
+      "label": "Enable Two-Way Communication"
+    },
+    {
+      "default": "0",
+      "description": "Allow customers to cancel orders via CANCEL command (only if not yet shipped)",
+      "fieldname": "auto_cancel_enabled",
+      "fieldtype": "Check",
+      "label": "Enable Auto-Cancel via WhatsApp"
+    },
+    {
+      "fieldname": "dashboard_section",
+      "fieldtype": "Section Break",
+      "label": "Quick Access"
+    },
+    {
+      "fieldname": "dashboard_html",
+      "fieldtype": "HTML",
+      "options": "<div style='margin:10px 0'><a class='btn btn-primary btn-sm' href='/app/whatsapp-dashboard'>Open WhatsApp Dashboard</a> <span style='color:#888;margin-left:10px'>Scan QR codes, view connection status, and monitor messages</span></div>"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-02-13 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Integration",
+  "name": "WhatsApp Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

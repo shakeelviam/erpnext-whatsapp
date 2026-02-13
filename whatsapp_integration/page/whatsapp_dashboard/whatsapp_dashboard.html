@@ -1,0 +1,187 @@
+<div id="wa-status-area">
+
+<!-- Overall Status -->
+<div class="row mb-4">
+	<div class="col-12">
+		<div class="d-flex align-items-center justify-content-between">
+			<div>
+				<span class="text-muted mr-2">Gateway Status:</span>
+				<span id="wa-overall-status">
+					<span class="indicator-pill grey">LOADING...</span>
+				</span>
+			</div>
+			<div>
+				<span class="text-muted mr-2">Uptime:</span>
+				<strong id="wa-uptime">-</strong>
+				<a href="/app/whatsapp-settings" class="btn btn-xs btn-default ml-3">
+					<i class="fa fa-cog"></i> Settings
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- QR Code Cards -->
+<div class="row mb-4">
+	<!-- Outbound QR -->
+	<div class="col-md-6">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title">
+					<i class="fa fa-arrow-right text-primary"></i>
+					Outbound Number
+					<small class="text-muted">(sends messages)</small>
+				</h5>
+				<div class="mb-2">
+					<span class="text-muted">Status:</span>
+					<span id="status-outbound"><span class="indicator-pill grey">-</span></span>
+				</div>
+				<div class="mb-2">
+					<span class="text-muted">Sent today:</span> <strong id="sent-outbound">0</strong>
+					&nbsp;&nbsp;
+					<span class="text-muted">Received:</span> <strong id="recv-outbound">0</strong>
+					&nbsp;&nbsp;
+					<span class="text-muted">Failures:</span> <strong id="failures-outbound">0</strong>
+				</div>
+				<hr>
+				<div id="qr-outbound" class="text-center" style="min-height:100px">
+					<div class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading...</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Inbound QR -->
+	<div class="col-md-6 inbound-section" style="display:none">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title">
+					<i class="fa fa-arrow-left text-success"></i>
+					Inbound Number
+					<small class="text-muted">(receives replies)</small>
+				</h5>
+				<div class="mb-2">
+					<span class="text-muted">Status:</span>
+					<span id="status-inbound"><span class="indicator-pill grey">-</span></span>
+				</div>
+				<div class="mb-2">
+					<span class="text-muted">Sent today:</span> <strong id="sent-inbound">0</strong>
+					&nbsp;&nbsp;
+					<span class="text-muted">Received:</span> <strong id="recv-inbound">0</strong>
+					&nbsp;&nbsp;
+					<span class="text-muted">Failures:</span> <strong id="failures-inbound">0</strong>
+				</div>
+				<hr>
+				<div id="qr-inbound" class="text-center" style="min-height:100px">
+					<div class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading...</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Rate Limits & Queue -->
+<div class="row mb-4">
+	<div class="col-md-6">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title"><i class="fa fa-tachometer"></i> Rate Limits</h5>
+				<div class="mb-3">
+					<div class="d-flex justify-content-between mb-1">
+						<span>Hourly</span>
+						<span id="wa-rate-hourly">0 / 120</span>
+					</div>
+					<div class="progress" style="height:8px">
+						<div id="wa-rate-hourly-bar" class="progress-bar bg-success" style="width:0%"></div>
+					</div>
+				</div>
+				<div>
+					<div class="d-flex justify-content-between mb-1">
+						<span>Daily</span>
+						<span id="wa-rate-daily">0 / 500</span>
+					</div>
+					<div class="progress" style="height:8px">
+						<div id="wa-rate-daily-bar" class="progress-bar bg-success" style="width:0%"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-6">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title"><i class="fa fa-list"></i> Message Queue</h5>
+				<div class="row text-center">
+					<div class="col-6">
+						<div class="h3 mb-0" id="wa-queue-pending">0</div>
+						<small class="text-muted">Pending</small>
+					</div>
+					<div class="col-6">
+						<div class="h3 mb-0" id="wa-queue-total">0</div>
+						<small class="text-muted">Total in Queue</small>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Recent Message Logs -->
+<div class="row">
+	<div class="col-12">
+		<div class="card">
+			<div class="card-body">
+				<div class="d-flex justify-content-between align-items-center mb-3">
+					<h5 class="card-title mb-0"><i class="fa fa-history"></i> Recent Messages</h5>
+					<a href="/app/whatsapp-message-log" class="btn btn-xs btn-default">View All Logs</a>
+				</div>
+				<table class="table table-sm table-hover">
+					<thead>
+						<tr>
+							<th>Direction</th>
+							<th>Type</th>
+							<th>Order</th>
+							<th>Status</th>
+							<th>Time</th>
+						</tr>
+					</thead>
+					<tbody id="wa-logs-body">
+						<tr><td colspan="5" class="text-muted text-center">Loading...</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+</div>
+
+<style>
+#wa-status-area .card {
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+#wa-status-area .card-title {
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+#wa-status-area .card-body {
+	padding: 16px;
+}
+#wa-status-area .progress {
+	border-radius: 4px;
+	background: var(--bg-color);
+}
+#wa-status-area .table th {
+	font-size: 11px;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	border-top: none;
+}
+#wa-status-area .table td {
+	font-size: 13px;
+	vertical-align: middle;
+}
+</style>
